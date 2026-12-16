@@ -1,34 +1,34 @@
-# Trabalho 2: Pesquisa de rotas aéreas
+# Assignment 2: Flight route search
 
-Programa de linha de comandos que lê uma base de dados de aeroportos e de voos de 10 companhias aéreas europeias. Com esses dados, encontra ligações entre dois aeroportos **diretas, com 1 escala ou com 2 escalas**.
+A command-line program that reads a database of airports and of flights from 10 European airlines. From that data it finds connections between two airports that are **direct, with 1 stopover or with 2 stopovers**.
 
-## Como funciona
+## How it works
 
-- Os aeroportos (`aeroportos.txt`) e os voos de cada companhia (`rotas.txt`) são guardados em **listas ligadas dinâmicas**. Cada companhia aponta para a sua própria lista de rotas.
-- A distância de cada voo é calculada a partir das coordenadas dos aeroportos, como o arco de círculo máximo na esfera terrestre.
-- Nas ligações com escala, o programa procura aeroportos intermédios onde é possível fazer a ligação e soma as distâncias dos voos.
-- Os resultados podem ser ordenados por hora de partida ou por distância total, em ordem crescente ou decrescente.
+- Airports (`aeroportos.txt`) and each airline's flights (`rotas.txt`) are stored in **dynamic linked lists**. Each airline points to its own list of routes.
+- The distance of each flight is computed from the airports' coordinates, as the great-circle arc on the Earth's sphere.
+- For connections with stopovers, the program looks for intermediate airports where the connection is possible and adds up the flight distances.
+- Results can be sorted by departure time or by total distance, in ascending or descending order.
 
-## Compilar
+## Build
 
 ```
 make
 ```
 
-## Utilização
+## Usage
 
 ```
-./rotas2024 -aeroportos               # lista os aeroportos
-./rotas2024 -voos                     # lista todos os voos
-./rotas2024 <origem> <destino> -L <n>  # voos com n escalas (0, 1 ou 2)
+./rotas2024 -aeroportos               # list the airports
+./rotas2024 -voos                     # list all flights
+./rotas2024 <origin> <destination> -L <n>  # flights with n stopovers (0, 1 or 2)
 ```
 
-Opções de ordenação:
-- `-TC`: por hora de partida
-- `-TD`: por distância
-- `-D`: ordem decrescente
+Sorting options:
+- `-TC`: by departure time
+- `-TD`: by distance
+- `-D`: descending order
 
-## Exemplo
+## Example
 
 ```
 $ ./rotas2024 LIS ATH -L 1 -TC
@@ -42,13 +42,13 @@ Distancia total = 2895.0
 ...
 ```
 
-## Ficheiros
+## Files
 
 ```
-main.c          Leitura dos argumentos e escolha da pesquisa
-funcoes.c       Listas ligadas, leitura dos ficheiros, pesquisa, ordenação e cálculo de distâncias
-head.h          Estruturas de dados e protótipos
-aeroportos.txt  Aeroportos (ICAO, IATA, coordenadas, cidade, fuso horário)
-rotas.txt       Voos de cada companhia aérea
+main.c          Argument parsing and choice of search
+funcoes.c       Linked lists, file reading, search, sorting and distance calculation
+head.h          Data structures and prototypes
+aeroportos.txt  Airports (ICAO, IATA, coordinates, city, time zone)
+rotas.txt       Flights of each airline
 Makefile
 ```
