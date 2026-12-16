@@ -1,10 +1,10 @@
-# Programação em C
+# Programming in C
 
-Trabalhos da unidade curricular **Programação**, da Licenciatura em Engenharia Eletrónica (LEE) do Instituto Superior Técnico, em 2023/2024.
+Assignments for the **Programming** course of the BSc in Electronics Engineering at Instituto Superior Técnico (IST), 2023/2024.
 
-| Trabalho | O que faz | Conceitos principais |
+| Assignment | What it does | Main concepts |
 |---|---|---|
-| [1. Modelo epidemiológico SIR](trabalho-1-modelo-sir) | Simula a propagação de uma epidemia para vários conjuntos de parâmetros lidos de um ficheiro | Leitura e escrita de ficheiros, validação de dados, apontadores |
-| [2. Pesquisa de rotas aéreas](trabalho-2-rotas-aereas) | Encontra voos entre dois aeroportos com 0, 1 ou 2 escalas e ordena-os por horário ou distância | Listas ligadas dinâmicas, argumentos da linha de comandos, Makefile, cálculo de distâncias na esfera |
+| [1. SIR epidemic model](trabalho-1-modelo-sir) | Simulates the spread of an epidemic for several parameter sets read from a file | File input/output, data validation, pointers |
+| [2. Flight route search](trabalho-2-rotas-aereas) | Finds flights between two airports with 0, 1 or 2 stopovers and sorts them by time or distance | Dynamic linked lists, command-line arguments, Makefile, great-circle distances |
 
-Os dois trabalhos foram feitos em grupo.
+Both assignments were group projects.
