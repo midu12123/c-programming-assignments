@@ -1,12 +1,12 @@
-# Trabalho 1: Modelo epidemiológico SIR
+# Assignment 1: SIR epidemic model
 
-Simulação discreta, dia a dia, de uma epidemia com o modelo **SIR**, que divide a população em três grupos:
+Discrete, day-by-day simulation of an epidemic with the **SIR** model, which splits the population into three groups:
 
-- **x**: suscetíveis
-- **y**: infetados
-- **z**: recuperados
+- **x**: susceptible
+- **y**: infected
+- **z**: recovered
 
-Em cada dia, os valores são atualizados assim:
+Each day the values are updated as follows:
 
 ```
 x(t+1) = x(t) − a·x(t)·y(t)
@@ -14,13 +14,13 @@ y(t+1) = y(t) + a·x(t)·y(t) − b·y(t)
 z(t+1) = z(t) + b·y(t)
 ```
 
-Aqui, `a` é a taxa de infeção e `b` a taxa de recuperação. A simulação começa com uma única pessoa infetada numa população de `N` pessoas.
+Here `a` is the infection rate and `b` the recovery rate. The simulation starts with a single infected person in a population of `N`.
 
-## Entrada e saída
+## Input and output
 
-O programa lê `parametros_aaa.txt`, com um caso por linha no formato `N a b kmax`, em que `kmax` é o número de dias a simular. Para cada linha escreve em `resultadosG4.txt` o **dia do pico de infeção** e os valores de x, y e z nesse dia. As linhas com dados inválidos ficam marcadas com `ERRO`.
+The program reads `parametros_aaa.txt`, with one case per line in the format `N a b kmax`, where `kmax` is the number of days to simulate. For each line it writes to `resultadosG4.txt` the **day of peak infection** and the values of x, y and z on that day. Lines with invalid data are marked `ERRO`.
 
-O ficheiro `parametros_aaa.txt` incluído aqui é um **exemplo**, porque o ficheiro de teste original não fazia parte da entrega.
+The `parametros_aaa.txt` file included here is an **example**, because the original test file was not part of the submission.
 
 ```
 $ gcc -o sir main.c -lm && ./sir
@@ -32,4 +32,4 @@ $ cat resultadosG4.txt
 2000 0.2500 0.0500 365 OK 49 0.1794 0.4923 0.3283
 ```
 
-No terceiro caso, `a < b`, por isso a infeção não se espalha e o pico é logo no primeiro dia.
+In the third case `a < b`, so the infection does not spread and the peak is on the first day.
